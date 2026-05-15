@@ -13,6 +13,7 @@
 .PHONY: all test unit sites check quick clean
 .PHONY: site-deque-mars site-deque-hub site-w3c-bad
 .PHONY: site-html5 site-inclusive site-wave
+.PHONY: mcp mcp-build mcp-run
 
 CARGO       ?= cargo
 CARGO_FLAGS ?=
@@ -85,14 +86,33 @@ snapshots:
 	$(CARGO) test --test snapshots $(CARGO_FLAGS) $(TEST_FLAGS)
 
 # ---------------------------------------------------------------------------
+# MCP server
+# ---------------------------------------------------------------------------
+
+mcp-build:
+	$(CARGO) build --features mcp --bin ax-mcp $(CARGO_FLAGS)
+
+mcp-run:
+	$(CARGO) run --features mcp --bin ax-mcp $(CARGO_FLAGS)
+
+mcp-test:
+	$(CARGO) test --features mcp $(CARGO_FLAGS) $(TEST_FLAGS)
+
+# ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
 
 build:
 	$(CARGO) build --features cdp $(CARGO_FLAGS)
 
+build-mcp:
+	$(CARGO) build --features mcp --bin ax-mcp $(CARGO_FLAGS)
+
 build-release:
 	$(CARGO) build --features cdp --release $(CARGO_FLAGS)
+
+build-mcp-release:
+	$(CARGO) build --features mcp --bin ax-mcp --release $(CARGO_FLAGS)
 
 # ---------------------------------------------------------------------------
 # Cleanup
@@ -128,6 +148,12 @@ help:
 	@echo "  make fmt               auto-format code"
 	@echo "  make build             debug build with cdp"
 	@echo "  make build-release     release build with cdp"
+	@echo ""
+	@echo "  make mcp-build         build MCP server binary"
+	@echo "  make mcp-run           run MCP server (stdio)"
+	@echo "  make mcp-test          run tests with mcp feature"
+	@echo "  make build-mcp-release release build of MCP server"
+	@echo ""
 	@echo "  make clean             cargo clean"
 	@echo ""
 	@echo "  Variables:"

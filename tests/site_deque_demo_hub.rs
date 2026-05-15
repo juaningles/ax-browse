@@ -114,7 +114,7 @@ async fn recipes_demo_landmarks() {
 #[tokio::test]
 async fn recipes_demo_images() {
     let p = load_page("https://dequeuniversity.com/demo/dream/").await;
-    let images = p.find(AxSelector::role(AriaRole::Image)).await.unwrap();
+    let images = p.find(AxSelector::role(AriaRole::Img)).await.unwrap();
     let missing_alt: Vec<_> = images.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))
         .collect();

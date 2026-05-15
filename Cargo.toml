@@ -22,13 +22,14 @@ chromiumoxide = { version = "0.7", features = ["tokio-runtime"], default-feature
 futures       = { version = "0.3", default-features = false, features = ["std"], optional = true }
 
 # MCP server — feature-gated
-rmcp     = { version = "1", features = ["server", "transport-io"], optional = true }
-schemars = { version = "1", optional = true }
+rmcp                = { version = "1", features = ["server", "transport-io"], optional = true }
+schemars            = { version = "1", optional = true }
+tracing-subscriber  = { version = "0.3", features = ["env-filter"], optional = true }
 
 [features]
 default = []
 cdp = ["dep:chromiumoxide", "dep:futures"]
-mcp = ["cdp", "dep:rmcp", "dep:schemars"]
+mcp = ["cdp", "dep:rmcp", "dep:schemars", "dep:tracing-subscriber"]
 testing = []
 
 [[bin]]

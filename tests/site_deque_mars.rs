@@ -148,7 +148,7 @@ async fn links_have_accessible_names() {
 #[tokio::test]
 async fn find_images() {
     let p = page("").await;
-    let result = p.find(AxSelector::role(AriaRole::Image)).await.unwrap();
+    let result = p.find(AxSelector::role(AriaRole::Img)).await.unwrap();
     println!("Found {} images", result.matches.len());
     let missing_alt: Vec<_> = result.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))

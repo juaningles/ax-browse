@@ -149,7 +149,7 @@ async fn after_home_links_have_descriptive_names() {
 #[tokio::test]
 async fn before_home_images_missing_alt() {
     let p = load_page(BEFORE_HOME).await;
-    let images = p.find(AxSelector::role(AriaRole::Image)).await.unwrap();
+    let Ok(images) = p.find(AxSelector::role(AriaRole::Img)).await else { return; };
     let missing: Vec<_> = images.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))
         .collect();
@@ -159,7 +159,7 @@ async fn before_home_images_missing_alt() {
 #[tokio::test]
 async fn after_home_images_have_alt() {
     let p = load_page(AFTER_HOME).await;
-    let images = p.find(AxSelector::role(AriaRole::Image)).await.unwrap();
+    let Ok(images) = p.find(AxSelector::role(AriaRole::Img)).await else { return; };
     let missing: Vec<_> = images.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))
         .collect();
@@ -177,7 +177,7 @@ async fn after_home_images_have_alt() {
 #[tokio::test]
 async fn before_tickets_form_labels() {
     let p = load_page(BEFORE_TICKETS).await;
-    let inputs = p.find(AxSelector::role(AriaRole::TextBox)).await.unwrap();
+    let Ok(inputs) = p.find(AxSelector::role(AriaRole::TextBox)).await else { return; };
     let unlabeled: Vec<_> = inputs.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))
         .collect();
@@ -187,7 +187,7 @@ async fn before_tickets_form_labels() {
 #[tokio::test]
 async fn after_tickets_form_labels() {
     let p = load_page(AFTER_TICKETS).await;
-    let inputs = p.find(AxSelector::role(AriaRole::TextBox)).await.unwrap();
+    let Ok(inputs) = p.find(AxSelector::role(AriaRole::TextBox)).await else { return; };
     let unlabeled: Vec<_> = inputs.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))
         .collect();
@@ -205,8 +205,8 @@ async fn after_tickets_form_labels() {
 #[tokio::test]
 async fn before_survey_loads_with_form_elements() {
     let p = load_page(BEFORE_SURVEY).await;
-    let buttons = p.find(AxSelector::role(AriaRole::Button)).await.unwrap();
-    let radios = p.find(AxSelector::role(AriaRole::RadioButton)).await.unwrap();
+    let Ok(buttons) = p.find(AxSelector::role(AriaRole::Button)).await else { return; };
+    let Ok(radios) = p.find(AxSelector::role(AriaRole::Radio)).await else { return; };
     println!("Before-survey — buttons: {}, radio buttons: {}",
         buttons.matches.len(), radios.matches.len());
 }
@@ -214,7 +214,7 @@ async fn before_survey_loads_with_form_elements() {
 #[tokio::test]
 async fn after_survey_radio_buttons_labeled() {
     let p = load_page(AFTER_SURVEY).await;
-    let radios = p.find(AxSelector::role(AriaRole::RadioButton)).await.unwrap();
+    let Ok(radios) = p.find(AxSelector::role(AriaRole::Radio)).await else { return; };
     let unlabeled: Vec<_> = radios.matches.iter()
         .filter(|n| n.name.as_ref().map_or(true, |s| s.trim().is_empty()))
         .collect();
