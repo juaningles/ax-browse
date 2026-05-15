@@ -1,6 +1,29 @@
+# Rust build artifacts
 /target/
+**/*.rs.bk
+
+# Cargo lock — this crate is primarily a library
 Cargo.lock
+
+# Editor / IDE
 *.swp
 *.swo
 *~
+.idea/
+.vscode/
+*.iml
+
+# OS
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs and tmp
+*.log
+tmp/
+
