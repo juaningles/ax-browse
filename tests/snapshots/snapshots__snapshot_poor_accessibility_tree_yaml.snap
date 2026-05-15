@@ -1,0 +1,88 @@
+---
+source: tests/snapshots.rs
+expression: tree
+---
+root:
+  id: 0
+  role: document
+  state:
+    checked: ~
+    disabled: false
+    expanded: ~
+    hidden: false
+    invalid: ~
+    pressed: ~
+    read_only: false
+    required: false
+    selected: false
+    busy: false
+    live: ~
+    has_popup: ~
+    level: ~
+    focusable: false
+    focused: false
+  children:
+    - id: 1
+      role: generic
+      state:
+        checked: ~
+        disabled: false
+        expanded: ~
+        hidden: false
+        invalid: ~
+        pressed: ~
+        read_only: false
+        required: false
+        selected: false
+        busy: false
+        live: ~
+        has_popup: ~
+        level: ~
+        focusable: false
+        focused: false
+      tag: div
+      children:
+        - id: 2
+          role: generic
+          state:
+            checked: ~
+            disabled: false
+            expanded: ~
+            hidden: false
+            invalid: ~
+            pressed: ~
+            read_only: false
+            required: false
+            selected: false
+            busy: false
+            live: ~
+            has_popup: ~
+            level: ~
+            focusable: false
+            focused: false
+          tag: div
+          source: accessibility_tree
+        - id: 3
+          role: generic
+          state:
+            checked: ~
+            disabled: false
+            expanded: ~
+            hidden: false
+            invalid: ~
+            pressed: ~
+            read_only: false
+            required: false
+            selected: false
+            busy: false
+            live: ~
+            has_popup: ~
+            level: ~
+            focusable: false
+            focused: false
+          tag: div
+          source: accessibility_tree
+      source: accessibility_tree
+  source: accessibility_tree
+url: "https://example.com/bad"
+timestamp: "1970-01-01T00:00:00Z"

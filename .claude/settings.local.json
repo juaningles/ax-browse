@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker manifest *)",
+      "Bash(rustc --version)",
+      "Bash(cargo --version)",
+      "Bash(cargo build *)",
+      "Bash(ls -la /usr/local/cargo/ && echo \"---\" && id)",
+      "Read(//usr/local/cargo/**)",
+      "Bash(sudo chmod -R g+w /usr/local/cargo/registry/ /usr/local/cargo/.package-cache /usr/local/cargo/.package-cache-mutate)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo test *)",
+      "Bash(cargo insta *)",
+      "Bash(cargo add *)",
+      "Bash(cargo fetch *)",
+      "Bash(CARGO_FEATURE_CDP=1 cargo fetch)",
+      "Bash(ls ~/.cargo/registry/src/*/chromiumoxide-0.7.*/src/ 2>/dev/null | head -30)",
+      "Read(//home/vscode/.cargo/registry/**)",
+      "Bash(cargo metadata *)",
+      "Bash(python3 -c \"import json,sys; pkgs=json.load\\(sys.stdin\\)['packages']; [print\\(p['name'], p['version'], p['manifest_path']\\) for p in pkgs if 'chromiumoxide' in p['name']]\")",
+      "Bash(cargo +nightly check --features cdp)",
+      "Bash(cat > *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(grep -E \"Tree nodes|role=|page body|ok$|FAILED$\")",
+      "Bash(grep -E \"ax-browse debug|node_id=|Tree nodes|ok$|FAILED$\")",
+      "Bash(grep -E \"ax-browse debug|node_id=|Tree nodes|ok$|FAILED$\" /tmp/claude-1000/-workspaces-ax-browse/82871001-f65f-4dbf-9aec-9456ed327079/tasks/b1qxf0bd4.output)"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  }
+}

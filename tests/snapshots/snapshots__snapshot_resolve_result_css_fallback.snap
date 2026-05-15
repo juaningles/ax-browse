@@ -1,0 +1,32 @@
+---
+source: tests/snapshots.rs
+expression: result
+---
+matches:
+  - id: 10
+    role: generic
+    name: Submit
+    state:
+      checked: ~
+      disabled: false
+      expanded: ~
+      hidden: false
+      invalid: ~
+      pressed: ~
+      read_only: false
+      required: false
+      selected: false
+      busy: false
+      live: ~
+      has_popup: ~
+      level: ~
+      focusable: false
+      focused: false
+    attributes:
+      class: submit
+    source: css_text
+method:
+  strategy: css_text
+  detail: "css: button.submit"
+confidence: Low
+elapsed: 0

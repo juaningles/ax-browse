@@ -1,0 +1,234 @@
+---
+source: tests/snapshots.rs
+expression: tree
+---
+root:
+  id: 0
+  role: document
+  name: Login Page
+  state:
+    checked: ~
+    disabled: false
+    expanded: ~
+    hidden: false
+    invalid: ~
+    pressed: ~
+    read_only: false
+    required: false
+    selected: false
+    busy: false
+    live: ~
+    has_popup: ~
+    level: ~
+    focusable: false
+    focused: false
+  children:
+    - id: 1
+      role: banner
+      name: Header
+      state:
+        checked: ~
+        disabled: false
+        expanded: ~
+        hidden: false
+        invalid: ~
+        pressed: ~
+        read_only: false
+        required: false
+        selected: false
+        busy: false
+        live: ~
+        has_popup: ~
+        level: ~
+        focusable: false
+        focused: false
+      source: accessibility_tree
+    - id: 2
+      role: main
+      name: Main
+      state:
+        checked: ~
+        disabled: false
+        expanded: ~
+        hidden: false
+        invalid: ~
+        pressed: ~
+        read_only: false
+        required: false
+        selected: false
+        busy: false
+        live: ~
+        has_popup: ~
+        level: ~
+        focusable: false
+        focused: false
+      children:
+        - id: 3
+          role: heading
+          name: Sign In
+          state:
+            checked: ~
+            disabled: false
+            expanded: ~
+            hidden: false
+            invalid: ~
+            pressed: ~
+            read_only: false
+            required: false
+            selected: false
+            busy: false
+            live: ~
+            has_popup: ~
+            level: 1
+            focusable: false
+            focused: false
+          source: accessibility_tree
+        - id: 4
+          role: form
+          name: Login form
+          state:
+            checked: ~
+            disabled: false
+            expanded: ~
+            hidden: false
+            invalid: ~
+            pressed: ~
+            read_only: false
+            required: false
+            selected: false
+            busy: false
+            live: ~
+            has_popup: ~
+            level: ~
+            focusable: false
+            focused: false
+          children:
+            - id: 5
+              role: text-box
+              name: Email address
+              state:
+                checked: ~
+                disabled: false
+                expanded: ~
+                hidden: false
+                invalid: ~
+                pressed: ~
+                read_only: false
+                required: true
+                selected: false
+                busy: false
+                live: ~
+                has_popup: ~
+                level: ~
+                focusable: true
+                focused: false
+              tag: input
+              source: accessibility_tree
+            - id: 6
+              role: text-box
+              name: Password
+              state:
+                checked: ~
+                disabled: false
+                expanded: ~
+                hidden: false
+                invalid: ~
+                pressed: ~
+                read_only: false
+                required: true
+                selected: false
+                busy: false
+                live: ~
+                has_popup: ~
+                level: ~
+                focusable: true
+                focused: false
+              tag: input
+              source: accessibility_tree
+            - id: 7
+              role: check-box
+              name: Remember me
+              state:
+                checked: "false"
+                disabled: false
+                expanded: ~
+                hidden: false
+                invalid: ~
+                pressed: ~
+                read_only: false
+                required: false
+                selected: false
+                busy: false
+                live: ~
+                has_popup: ~
+                level: ~
+                focusable: true
+                focused: false
+              source: accessibility_tree
+            - id: 8
+              role: button
+              name: Sign in
+              state:
+                checked: ~
+                disabled: false
+                expanded: ~
+                hidden: false
+                invalid: ~
+                pressed: ~
+                read_only: false
+                required: false
+                selected: false
+                busy: false
+                live: ~
+                has_popup: ~
+                level: ~
+                focusable: true
+                focused: false
+              tag: button
+              source: accessibility_tree
+          source: accessibility_tree
+        - id: 9
+          role: link
+          name: Forgot password?
+          state:
+            checked: ~
+            disabled: false
+            expanded: ~
+            hidden: false
+            invalid: ~
+            pressed: ~
+            read_only: false
+            required: false
+            selected: false
+            busy: false
+            live: ~
+            has_popup: ~
+            level: ~
+            focusable: false
+            focused: false
+          source: accessibility_tree
+      source: accessibility_tree
+    - id: 10
+      role: content-info
+      name: Footer
+      state:
+        checked: ~
+        disabled: false
+        expanded: ~
+        hidden: false
+        invalid: ~
+        pressed: ~
+        read_only: false
+        required: false
+        selected: false
+        busy: false
+        live: ~
+        has_popup: ~
+        level: ~
+        focusable: false
+        focused: false
+      source: accessibility_tree
+  source: accessibility_tree
+url: "https://example.com/login"
+title: Login Page
+timestamp: "1970-01-01T00:00:00Z"

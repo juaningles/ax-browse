@@ -1,0 +1,31 @@
+---
+source: tests/snapshots.rs
+expression: result
+---
+matches:
+  - id: 8
+    role: button
+    name: Sign in
+    state:
+      checked: ~
+      disabled: false
+      expanded: ~
+      hidden: false
+      invalid: ~
+      pressed: ~
+      read_only: false
+      required: false
+      selected: false
+      busy: false
+      live: ~
+      has_popup: ~
+      level: ~
+      focusable: true
+      focused: false
+    tag: button
+    source: accessibility_tree
+method:
+  strategy: accessibility_tree
+  detail: role=button + name match
+confidence: High
+elapsed: 0

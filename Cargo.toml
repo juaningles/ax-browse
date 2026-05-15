@@ -1,0 +1,42 @@
+[package]
+name = "ax-browse"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT OR Apache-2.0"
+description = "Accessibility-first web page element discovery, querying, and interaction."
+
+[dependencies]
+anyhow      = "1"
+thiserror   = "1"
+async-trait = "0.1"
+tokio       = { version = "1", features = ["time", "sync", "macros", "rt"] }
+tracing     = "0.1"
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+chrono      = { version = "0.4", features = ["serde"] }
+regex       = "1"
+
+# CDP implementation — feature-gated, Phase 2
+chromiumoxide = { version = "0.7", features = ["tokio-runtime"], default-features = false, optional = true }
+futures       = { version = "0.3", default-features = false, features = ["std"], optional = true }
+
+# MCP server — feature-gated
+rmcp     = { version = "1", features = ["server", "transport-io"], optional = true }
+schemars = { version = "1", optional = true }
+
+[features]
+default = []
+cdp = ["dep:chromiumoxide", "dep:futures"]
+mcp = ["cdp", "dep:rmcp", "dep:schemars"]
+testing = []
+
+[[bin]]
+name = "ax-mcp"
+path = "src/bin/ax_mcp.rs"
+required-features = ["mcp"]
+
+[dev-dependencies]
+tokio      = { version = "1", features = ["full", "test-util"] }
+insta      = { version = "1", features = ["yaml"] }
+serde_json = "1"
