@@ -16,7 +16,7 @@ use crate::model::state::Tristate;
 use crate::strategy::resolve::ResolveResult;
 use crate::{CdpLauncher, Page};
 
-pub type McpError = rmcp::Error;
+pub type McpError = rmcp::ErrorData;
 
 // ---------------------------------------------------------------------------
 // Shared parameter types (used by tools via #[serde(flatten)])
@@ -135,7 +135,7 @@ pub fn to_mcp_error(e: WebAxError) -> McpError {
         WebAxError::Timeout { .. } => -32004,
         _ => -32603,
     };
-    rmcp::Error::new(
+    rmcp::ErrorData::new(
         rmcp::model::ErrorCode(code),
         Cow::from(e.to_string()),
         None,
@@ -151,7 +151,7 @@ pub fn tristate_from_str(s: &str) -> Result<Tristate, McpError> {
         "true" => Ok(Tristate::True),
         "false" => Ok(Tristate::False),
         "mixed" => Ok(Tristate::Mixed),
-        other => Err(rmcp::Error::new(
+        other => Err(rmcp::ErrorData::new(
             rmcp::model::ErrorCode(-32602),
             Cow::from(format!(
                 "invalid checked value: {other} (use true, false, or mixed)"

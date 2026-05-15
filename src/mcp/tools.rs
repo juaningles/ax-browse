@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::model::{CallToolResult, Content, ServerCapabilities, ServerInfo, Implementation, ProtocolVersion};
+use rmcp::model::{CallToolResult, Content, ServerCapabilities, ServerInfo, Implementation};
 use rmcp::{tool, tool_router, tool_handler, ServerHandler};
 use serde::Deserialize;
 
@@ -261,14 +261,9 @@ impl AxBrowseMcp {
 #[tool_handler]
 impl ServerHandler for AxBrowseMcp {
     fn get_info(&self) -> ServerInfo {
-        ServerInfo {
-            protocol_version: ProtocolVersion::V_2024_11_05,
-            capabilities: ServerCapabilities::builder().enable_tools().build(),
-            server_info: Implementation {
-                name: "ax-browse".into(),
-                version: env!("CARGO_PKG_VERSION").into(),
-            },
-            instructions: Some(
+        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new("ax-browse", env!("CARGO_PKG_VERSION")))
+            .with_instructions(
                 "Accessibility-first browser automation. Navigate web pages and interact \
                  with elements using ARIA roles and accessible names.\n\
                  \n\
@@ -277,9 +272,7 @@ impl ServerHandler for AxBrowseMcp {
                  browse_set_checked.\n\
                  \n\
                  Use browse_wait to poll for dynamically loaded elements. \
-                 Use browse_wait_idle to wait for the page to settle after navigation or actions."
-                    .into(),
-            ),
-        }
+                 Use browse_wait_idle to wait for the page to settle after navigation or actions.",
+            )
     }
 }
